@@ -417,6 +417,8 @@ main h2.section-label::after { content: ""; flex: 1; height: 1px; background: va
 
 /* older / newer posts */
 .home-pager { display: flex; justify-content: space-between; gap: 1rem; margin: 2rem 0 1rem; }
+.home-pager-single { justify-content: center; }
+.pager-older[aria-busy="true"] { opacity: 0.6; pointer-events: none; }
 .pager-link {
   display: inline-block;
   border: 1px solid var(--accent);

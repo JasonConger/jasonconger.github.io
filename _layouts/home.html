@@ -87,11 +87,62 @@ layout: base
     </div>
 
     {% if paginator.total_pages > 1 %}
-    <nav class="home-pager" aria-label="More posts">
-      {% if paginator.previous_page %}<a class="pager-link" href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer posts</a>{% else %}<span></span>{% endif %}
-      {% if paginator.next_page %}<a class="pager-link" href="{{ paginator.next_page_path | relative_url }}">Older posts &rarr;</a>{% endif %}
+    <nav class="home-pager{% unless paginator.previous_page %} home-pager-single{% endunless %}" aria-label="More posts">
+      {% if paginator.previous_page %}<a class="pager-link" href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer posts</a>{% endif %}
+      {% if paginator.next_page %}<a class="pager-link pager-older" href="{{ paginator.next_page_path | relative_url }}">Older posts &rarr;</a>{% endif %}
     </nav>
+    <p class="sr-only" id="load-more-status" aria-live="polite"></p>
     {% endif %}
+
+    {%- comment -%}
+      Load more: turns "Older posts" into a button that fetches the next
+      /pageN/ and appends its rows here. Without JavaScript it stays a link.
+    {%- endcomment -%}
+    <script>
+    (function () {
+      var older = document.querySelector('.pager-older');
+      var list = document.querySelector('.home-list');
+      if (!older || !list || !window.fetch || !window.DOMParser) return;
+      var status = document.getElementById('load-more-status');
+      older.textContent = 'Load more posts';
+      older.setAttribute('role', 'button');
+      var busy = false;
+      older.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        older.setAttribute('aria-busy', 'true');
+        older.textContent = 'Loading…';
+        fetch(older.href).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var rows = doc.querySelectorAll('.home-list .home-row');
+          var first = null;
+          rows.forEach(function (row) {
+            var node = document.importNode(row, true);
+            list.appendChild(node);
+            if (!first) first = node;
+          });
+          if (first) first.focus({ preventScroll: true });
+          if (status) status.textContent = 'Loaded ' + rows.length + ' more posts';
+          var next = doc.querySelector('.pager-older');
+          if (next) {
+            older.href = next.getAttribute('href');
+            older.textContent = 'Load more posts';
+          } else {
+            older.closest('.home-pager').remove();
+          }
+        }).catch(function () {
+          window.location.href = older.href;   // fall back to the plain page
+        }).finally(function () {
+          busy = false;
+          older.removeAttribute('aria-busy');
+        });
+      });
+    })();
+    </script>
 
   </div></div>
 </main>
