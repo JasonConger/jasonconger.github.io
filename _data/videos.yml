@@ -34,6 +34,31 @@
   date: 2026-11-20
   duration: "3:11"
   description: "Splunk's licensing is getting as flexible as its architecture. At the Data Strategy Workshop in the Cisco Sydney office, Jason Conger and Savitalaxmi Vishwanathan walk through workload pricing, CloudFlex licenses you can reuse across Splunk instances, and Integrated Enterprise Value (IEV) for Cisco data sources, plus where partners can go to learn more.\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Savitalaxmi Vishwanathan, Global Partner Technical Manager, Splunk\n\n0:00 Intro: licensing in your data strategy\n0:21 Not one license for every customer: workload pricing and dual metering\n1:00 CloudFlex and IEV\n1:16 What partners are doing with CloudFlex\n2:16 New use cases with Flex\n2:27 How to get educated\n\n#Splunk #SplunkPartners #DataStrategy #Cisco"
+- id: rZVz9X4C3Sk
+  title: "Land It First, Decide Later: Splunk Machine Data Lake"
+  date: 2026-11-20
+  duration: "3:13"
+  description: "In the old days of Splunk, you had to decide up front whether data was worth bringing in. In front of the Gangnam Style hands in Seoul, during the Data Strategy Workshop, Trav Kane explains how Machine Data Lake flips that: send any data into Splunk straight away at a low price point, search it from day one, then promote what matters up the tiers. He also covers the new catalog service, bringing your own catalog, and where to learn more.\n\nLearn more: https://www.splunk.com/en_us/products/machine-data-lake.html\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Trav Kane, Leader of Partner Solutions Engineering APJC, Splunk\n\n0:00 Intro\n0:33 Why Machine Data Lake matters\n1:17 Search from day one, promote later\n1:28 Fully managed in Splunk\n1:53 The catalog service\n2:16 Bring your own catalog\n2:36 Where to learn more\n\n#Splunk #SplunkPartners #MachineDataLake #CiscoDataFabric #DataStrategy"
+- id: zA2OsXWuELU
+  title: "Netnology Named a Cisco ALLY MINT Partner of the Year"
+  date: 2026-11-11
+  duration: "3:16"
+  description: "At Cisco Partner Summit in Vancouver, Jason Conger talks with Salman Asadullah, Managing Principal at Netnology, about being recognized as one of Cisco's ALLY MINT Partners of the Year in 2026. Salman shares Netnology's journey since 2017, from one Cisco architecture to four, more than 500 engagements for Cisco, and why a team of former Cisco engineers is key to delivering complex, strategic projects with excellence.\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Salman Asadullah, Managing Principal, Netnology\n\nChapters:\n0:00 Intro\n0:18 The Netnology journey since 2017\n1:01 500+ engagements and ALLY MINT recognition\n1:35 Recognition brings responsibility\n2:39 A team of former Cisco engineers\n3:02 A humbling experience, and netnology.io\n\n#CiscoPartnerSummit #Splunk #Cisco #CiscoPartners #PartnerOfTheYear"
+- id: WXYhyUSCbPg
+  title: "2,117 Assets at Risk. Now What? Cisco IQ Shows You"
+  date: 2026-11-10
+  duration: "4:47"
+  description: "At Cisco Partner Summit, Jason Conger gets a live demo of Cisco IQ from Jason Coleman, Principal Architect at Cisco. Jason shows estate composition, which maps your support tiers, asset importance, last day of support (LDOS) and coverage status and projects them up to two years out, and Resilient Infrastructure Service (RIS), which maps your attack surface and ranks critical and high advisories by how important each asset is to your business, so you know what to fix first.\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Jason Coleman, Principal Architect, Cisco\n\nChapters:\n0:00 Intro\n0:12 What is Resilient Infrastructure Service (RIS)?\n0:31 Estate composition and last day of support\n1:16 Demo: estate composition\n2:20 Demo: Resilient Infrastructure playbook\n2:54 Asset importance\n3:10 Critical and high advisories: what to fix first\n4:04 How to get started with Cisco IQ\n\nGet started: https://iq.cisco.com\n\n#CiscoIQ #Cisco #CiscoPartnerSummit #Splunk"
+- id: IHL7UIm9ZFM
+  title: "AI Consulting Demand Jumped from 12% to 50% | Cisco"
+  date: 2026-11-09
+  duration: "2:58"
+  description: "At Cisco Partner Summit, Jason Conger talks with Robin Aguirre of Cisco about the Partner AI Readiness Survey, now in its third year. Robin explains how the global, double-blind survey of partner decision makers works, why this year's focus shifted from AI adoption to accountability and ROI, and why the jump in demand for AI consulting matters for partners planning their practice.\n\nRead the Cisco 2026 Global AI Partner Study: https://www.cisco.com/content/dam/cisco-cdc/site/collateral/partners/downloads/cisco_2026_global_ai_partner_study.pdf\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Robin Aguirre, Strategy and Sales Enablement Leader, Global Partner Engineering (GPE), Cisco\n\nChapters:\n0:00 Intro\n0:14 Three years of the Partner AI Readiness Survey\n0:46 From adoption to accountability\n0:57 AI consulting: 12% to 50%\n1:18 What it means for partners\n1:51 AI's growing impact on customers\n2:12 Where to find the results\n\n#CiscoPartnerSummit #Splunk #Cisco #AI #CiscoPartners"
+- id: 0CKYtg6L5vg
+  title: "A 20-Minute AI Cyber Readiness Check for Partners"
+  date: 2026-11-08
+  duration: "4:14"
+  description: "At Cisco Partner Summit, Jason Conger talks with Russ Atkin of Cisco about the AI-Era Cyber Defense Readiness Assessment, a free tool that helps partners and MSPs start a vulnerability operations practice. Russ demos the downloadable HTML assessment: a 20-minute set of customer questions that produces a gap analysis across seven critical areas, with your own recommended offers built in. It runs locally, collects no data for Cisco, and can be customized with your branding.\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Russ Atkin, Global Service Creation Lead, Managed Observability, Cisco\n\nChapters:\n0:00 Intro\n0:23 Why Cisco built a readiness assessment\n0:49 A 20-minute customer assessment\n1:28 Demo\n1:50 Gap analysis across seven critical areas\n2:22 Runs locally and customizable\n3:09 Where to learn more\n\n#CiscoPartnerSummit #Splunk #Cisco #CyberSecurity #MSP"
 - id: XgJHJqlpmSw
   title: "Patching at Negative Two Days: VulnOps in the AI Era"
   date: 2026-11-06
@@ -575,16 +600,16 @@
   date: 2024-12-21
   duration: "1:04"
   description: "At Microsoft Ignite 2024, Splunk officially launched in Microsoft Azure. I had the opportunity to chat with Rory Ainsworth about this strategic partnership and how we're meeting customers where they are. Customers can leverage their investments and commitment in Azure to access the resiliency, security, and observability tools of Splunk."
-- id: p9X7RhdxmAs
-  title: "Splunk ISV Ecosystem"
-  date: 2024-12-21
-  duration: "1:24"
-  description: "Interested in becoming an ISV Splunk Partner? Gain valuable insights from Splunk's Global Director of Strategic Alliances & ISV Ecosystem, Tim Anderson, shared at Cisco GSX about the subject."
 - id: iKfMxY-Quqw
   title: "Splunk ISV Ecosystem"
   date: 2024-12-21
   duration: "1:39"
   description: "The Splunk product can address so many wonderful use cases with data. And, we have a vast ecosystem of partner integrations to accomplish this. I recently chatted with Anush Jayaraman about the ISV ecosystem at Splunk and how we're innovating with partner integrations."
+- id: p9X7RhdxmAs
+  title: "Splunk ISV Ecosystem"
+  date: 2024-12-21
+  duration: "1:24"
+  description: "Interested in becoming an ISV Splunk Partner? Gain valuable insights from Splunk's Global Director of Strategic Alliances & ISV Ecosystem, Tim Anderson, shared at Cisco GSX about the subject."
 - id: GOJis21KbTQ
   title: "Splunk Federated Analytics"
   date: 2024-12-21
