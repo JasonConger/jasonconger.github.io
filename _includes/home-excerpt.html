@@ -1,0 +1,20 @@
+{%- comment -%}
+  Excerpt for the home list. LinkedIn posts start with the title as their
+  first line, so drop it when the excerpt repeats a (non-truncated) title.
+  Params: post (required), words (optional, default 30)
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign words = include.words | default: 30 -%}
+{%- assign ex = p.excerpt | strip_html | normalize_whitespace | strip -%}
+{%- assign t = p.title | strip_html | normalize_whitespace | strip -%}
+{%- unless t contains "..." or t contains "…" -%}
+  {%- assign head = ex | slice: 0, t.size -%}
+  {%- if head == t -%}
+    {%- assign ex = ex | slice: t.size, ex.size | strip -%}
+    {%- assign first = ex | slice: 0, 1 -%}
+    {%- if first == "." or first == ":" or first == "-" or first == "–" or first == "—" -%}
+      {%- assign ex = ex | slice: 1, ex.size | strip -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
+{{- ex | truncatewords: words, "…" -}}

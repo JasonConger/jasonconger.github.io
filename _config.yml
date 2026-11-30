@@ -11,6 +11,16 @@ url: "https://jasonconger.com"
 # Show the Featured strip on the home page (posts with featured: true)
 show_featured: false
 
+# Home page post list: the newest post is the lead, then this many compact rows,
+# then every older post in a year-by-year archive index.
+home_latest: 9
+# Topic links shown above the list (category names; each links to /categories/)
+home_topics:
+  - Splunk
+  - LinkedIn
+  - Videos
+  - Citrix
+
 twitter:
   username: JasonConger
   card: summary_large_image
@@ -88,7 +98,6 @@ timezone: "America/Chicago"
 markdown: kramdown
 highlighter: rouge
 permalink: /:year/:month/:day/:title/
-paginate: 10
 include: ["_pages"]
 
 kramdown:

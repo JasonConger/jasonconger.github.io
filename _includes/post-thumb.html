@@ -1,0 +1,23 @@
+{%- comment -%}
+  Thumbnail for a post in the home list. Falls back to a typeset tile
+  (title + topic) when the post has no image.
+  Params: post (required), class (optional, added to the img/tile)
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- capture src -%}
+  {%- if p.thumbnail-img -%}{{ p.thumbnail-img }}
+  {%- elsif p.cover-img -%}{%- if p.cover-img.first -%}{{ p.cover-img[0].first.first }}{%- else -%}{{ p.cover-img }}{%- endif -%}
+  {%- elsif p.image -%}{{ p.image }}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign src = src | strip -%}
+{%- if src != "" -%}
+<img class="post-thumb {{ include.class }}" src="{{ src | relative_url }}" alt="" loading="lazy" decoding="async">
+{%- elsif include.class contains "mini" -%}
+<span class="post-thumb post-thumb-none {{ include.class }}" aria-hidden="true"></span>
+{%- else -%}
+<span class="post-thumb post-thumb-tile {{ include.class }}" aria-hidden="true">
+  <span class="tile-title">{{ p.title | strip_html | truncate: 60 }}</span>
+  {%- if p.categories.size > 0 %}<span class="tile-topic">{{ p.categories.first }}</span>{% endif %}
+</span>
+{%- endif -%}
