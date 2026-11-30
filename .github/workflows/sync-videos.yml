@@ -1,0 +1,52 @@
+# Adds new long-form uploads from the YouTube channel to _data/videos.yml
+# (the /videos/ page) once a day. Reads the channel's public RSS feed, so no
+# API key is needed. Shorts are skipped, and existing entries are never changed.
+# New entries have no duration (the feed doesn't include it); add one by hand
+# if you like.
+name: Sync YouTube videos
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # daily, about 7:17 AM US Central
+  workflow_dispatch:         # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write   # commit the updated list
+  pages: write      # ask GitHub Pages to rebuild
+
+concurrency:
+  group: sync-videos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add new videos from the channel feed
+        run: ruby bin/videos-to-data --feed
+
+      - name: Commit and push if anything was added
+        id: commit
+        run: |
+          if git diff --quiet -- _data/videos.yml; then
+            echo "No new videos."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/videos.yml
+          git commit -m "Add new YouTube videos to the /videos/ list"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with the workflow's own token may not start a Pages build,
+      # so request one explicitly.
+      - name: Rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"

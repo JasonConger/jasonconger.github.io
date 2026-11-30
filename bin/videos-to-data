@@ -7,7 +7,9 @@
 # each video's title, date, description and duration from either:
 #   - the cleaned transcripts bin/videos-to-posts uses (raw/yt-*.md in the
 #     "second brain" repo), or
-#   - yt-dlp's *.info.json files (--info-dir), for scanning the channel itself.
+#   - yt-dlp's *.info.json files (--info-dir), for scanning the channel itself, or
+#   - the channel's public RSS feed (--feed), which lists its 15 newest uploads.
+#     This is what the daily GitHub Action runs. The feed has no durations.
 # Reads only. Idempotent: videos already in the list are left exactly as they
 # are (so hand edits and `post:` links stay).
 #
@@ -17,6 +19,8 @@
 #   --source DIR     Directory of yt-*.md transcripts
 #                    (default: ~/Documents/second-brain/raw)
 #   --info-dir DIR   Read yt-dlp *.info.json files from DIR instead
+#   --feed [ID]      Read the channel's RSS feed instead (default channel:
+#                    UClj-5HLZrLrC5nf0p8yJzbg, @JasonConger)
 #   --data FILE    The list to update (default: _data/videos.yml)
 #   --dry-run        Print what would be added; write nothing
 #   -h, --help
@@ -30,15 +34,20 @@ require "optparse"
 require "date"
 require "json"
 require "yaml"
+require "net/http"
+require "uri"
+require "time"
 
 Encoding.default_external = Encoding::UTF_8
 Encoding.default_internal = Encoding::UTF_8
 
 ROOT = File.expand_path("..", __dir__)
+DEFAULT_CHANNEL_ID = "UClj-5HLZrLrC5nf0p8yJzbg" # youtube.com/@JasonConger
 
 options = {
   source: File.expand_path("~/Documents/second-brain/raw"),
   info_dir: nil,
+  feed: nil,
   data: File.join(ROOT, "_data", "videos.yml"),
   dry_run: false,
 }
@@ -47,6 +56,7 @@ OptionParser.new do |o|
   o.banner = "Usage: bin/videos-to-data [options]"
   o.on("--source DIR") { |v| options[:source] = File.expand_path(v) }
   o.on("--info-dir DIR") { |v| options[:info_dir] = File.expand_path(v) }
+  o.on("--feed [CHANNEL_ID]") { |v| options[:feed] = v || DEFAULT_CHANNEL_ID }
   o.on("--data FILE")  { |v| options[:data] = File.expand_path(v) }
   o.on("--dry-run")    { options[:dry_run] = true }
   o.on("-h", "--help") { puts o; exit }
@@ -114,8 +124,46 @@ def summary_of(description)
   description.to_s.gsub("\r\n", "\n").gsub(/\n{3,}/, "\n\n").strip
 end
 
+def fetch(url, limit = 5)
+  abort "Too many redirects fetching #{url}" if limit.zero?
+  res = Net::HTTP.get_response(URI(url))
+  case res
+  when Net::HTTPSuccess then res.body.force_encoding(Encoding::UTF_8)
+  when Net::HTTPRedirection then fetch(res["location"], limit - 1)
+  else abort "Fetching #{url} failed: HTTP #{res.code}"
+  end
+end
+
 candidates = []
-if options[:info_dir]
+if options[:feed]
+  require "rexml/document"
+  url = "https://www.youtube.com/feeds/videos.xml?channel_id=#{options[:feed]}"
+  doc = REXML::Document.new(fetch(url))
+  entries = REXML::XPath.match(doc, "//*[local-name()='entry']")
+  abort "The feed at #{url} has no videos" if entries.empty?
+  entries.each do |e|
+    text = ->(name) { REXML::XPath.first(e, ".//*[local-name()='#{name}']")&.text.to_s }
+    vid = text.call("videoId")
+    next if vid.empty?
+    link = REXML::XPath.first(e, "./*[local-name()='link'][@rel='alternate']")&.attributes&.[]("href").to_s
+    if link.include?("/shorts/")
+      puts "  -  skip Short #{vid}"
+      next
+    end
+    date = begin
+      Time.iso8601(text.call("published")).utc.to_date
+    rescue ArgumentError
+      Date.today
+    end
+    candidates << {
+      "id" => vid,
+      "title" => text.call("title").strip,
+      "date" => date,
+      "duration" => "",
+      "description" => summary_of(text.call("description")),
+    }
+  end
+elsif options[:info_dir]
   infos = Dir.glob(File.join(options[:info_dir], "*.info.json")).sort
   abort "No *.info.json files in #{options[:info_dir]}" if infos.empty?
   infos.each do |path|

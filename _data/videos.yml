@@ -1,4 +1,39 @@
 # Videos listed on /videos/. Newest first. Each links to YouTube; `post:` adds a link to the written post.
+- id: LZfc3eY4bq0
+  title: "Splunk AI Tier: Generative AI for Air-Gapped Environments"
+  date: 2026-11-30
+  duration: "3:57"
+  description: "Sovereign, sovereign, and sovereign: Jeff Wiedemann's three big takeaways from recent Cisco events. In front of the Sydney Opera House after the Data Strategy Workshop, Jeff explains AI Tier, which brings Splunk's generative AI capabilities to sovereign and air-gapped environments, either on the Cisco AI POD for Splunk or on your own NVIDIA GPU infrastructure. He also explains where the name comes from and what it means for partners.\n\nLearn more: https://www.splunk.com/en_us/solutions/splunk-artificial-intelligence.html\nAbout AI tier: https://help.splunk.com/en/splunk-enterprise/deploy-ai-tier/1.0.0/about-ai-tier\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Jeff Wiedemann, Global AI Partner Technical Leader, Splunk\n\n0:00 Intro\n0:16 Sovereign, sovereign, sovereign\n0:49 AI Tier: generative AI in sovereign and air-gapped environments\n2:08 Why it's called the AI tier\n2:31 Hardware: NVIDIA GPUs and the Cisco AI POD\n2:57 The partner angle\n3:34 Where to learn more\n\n#Splunk #SplunkPartners #AI #DataSovereignty #DataStrategy"
+- id: D-QLxcTwMss
+  title: "What Partners Learned About Cisco Data Fabric in Sydney"
+  date: 2026-11-28
+  duration: "2:09"
+  description: "At the end of the two-day Data Strategy Workshop in Sydney, Christina Tin Sathian talks with Liam Panizzon about what partners got out of the hands-on Cisco Data Fabric labs, how partners can help customers decide where their data lands, and the newly announced Machine Data Lake (MDL). To learn more, check out the .conf technical sessions or splunk.com.\n\nGuests:\n- Christina Tin Sathian, Partner Solutions Engineer, Splunk\n- Liam Panizzon, Splunk Partner Technical Manager, Cisco\n\n0:00 Intro\n0:24 Two days of hands-on Cisco Data Fabric labs\n0:49 Where data lands: data lakes and other vendors\n1:19 Machine Data Lake (MDL)\n1:33 Where to learn more\n\n#SplunkPartners #DataStrategy #CiscoDataFabric #MachineDataLake #Splunk #Cisco"
+- id: eV4scvL6gqM
+  title: "Partner Activation, Not Enablement: The 90-Day Plan"
+  date: 2026-11-26
+  duration: "2:44"
+  description: "Why does Splunk run partner activation instead of enablement? At the Data Strategy Workshop in Sydney, Jason Conger and Amit Harjani talk about preparing before the workshop, ending every session with a 90-day plan, walking with partners after they leave, and the agentic observability workshop coming next.\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Amit Harjani, Head of Global Partner Solution Engineering, Splunk\n\n0:00 Intro\n0:18 Activation vs. enablement\n1:07 The 90-day plan\n1:15 Walking with partners\n1:33 Next up: an agentic observability workshop\n\n#SplunkPartners #DataStrategy #PartnerEnablement #AgentObservability #Splunk"
+- id: 57hcXhI0g68
+  title: "Why Did My AI Agent Cost So Much? Splunk Agent Observability"
+  date: 2026-11-24
+  duration: "2:09"
+  description: "What is your AI agent actually doing, and what is it costing you? At the Data Strategy Workshop in the Sydney office, Jason Conger and Liam Panizzon walk through an agent observability demo built on Splunky Finance, a fictional neobank agent: tool calls, LLM latency, cost per query, and evaluations for accuracy and hallucinations. Try it with a free Splunk Observability Cloud account: https://www.splunk.com/en_us/download/observability-cloud-free-edition.html\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Liam Panizzon, Splunk Partner Technical Manager, Cisco\n\n0:00 Intro\n0:23 The Splunky Finance agent demo\n1:01 Partner aha moments: cost, latency, and decisions\n1:43 How to try it for free\n\n#SplunkPartners #AgentObservability #Observability #AI #Splunk"
+- id: qoKhCZCP3ik
+  title: "From Healthcare to FinOps: Splunk Partner Use Cases"
+  date: 2026-11-22
+  duration: "4:07"
+  description: "What are Splunk partners building with data strategy and Cisco Data Fabric? At the Data Strategy Workshop in the Cisco Sydney office, Jason Conger and Daniel Peluso talk about partner use cases from healthcare and FinOps to network observability, tool consolidation, security, and observability for AI agents, plus how to join the Splunk Partner Program: https://www.splunk.com/en_us/partners.html\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Daniel Peluso, Partner Solution Engineering Leader, Splunk\n\n0:00 Intro: partners hands-on at the workshop\n0:31 Use cases partners unlock: healthcare and FinOps\n1:21 Cisco partners and mature Splunk practices\n2:15 Top use cases in Australia: security and agent observability\n3:13 How to become a Splunk partner\n\n#Splunk #SplunkPartners #DataStrategy #Observability"
+- id: 5-ZgoBFmdSU
+  title: "Why Partners Play a Massive Role in Data Strategy | Splunk"
+  date: 2026-11-21
+  duration: "4:00"
+  description: "Data doesn't move into a data lake by itself, and that's where partners come in. At the Data Strategy Workshop in Seoul, Adrian Pok, Head of Technology Sales & Strategy APJC at Splunk, explains why data strategy matters to the partner ecosystem in the age of AI, what comes after Cisco Data Fabric (agent observability and the agentic SOC), and how partners can get involved.\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Adrian Pok, Head of Technology Sales & Strategy APJC, Splunk\n\n0:00 Intro\n0:26 Why data strategy matters to partners\n1:02 Partners play a massive role\n1:19 Partners leave with a 90-day plan\n1:32 What's next: agent observability and the agentic SOC\n2:13 How partners can get involved\n3:24 Wrap-up\n\n#Splunk #SplunkPartners #DataStrategy #CiscoDataFabric #AgenticSOC"
+- id: gpkCtliQj48
+  title: "Splunk CloudFlex: Reuse Licenses Across Instances"
+  date: 2026-11-20
+  duration: "3:11"
+  description: "Splunk's licensing is getting as flexible as its architecture. At the Data Strategy Workshop in the Cisco Sydney office, Jason Conger and Savitalaxmi Vishwanathan walk through workload pricing, CloudFlex licenses you can reuse across Splunk instances, and Integrated Enterprise Value (IEV) for Cisco data sources, plus where partners can go to learn more.\n\nGuests:\n- Jason Conger, Splunk Partner Field CTO\n- Savitalaxmi Vishwanathan, Global Partner Technical Manager, Splunk\n\n0:00 Intro: licensing in your data strategy\n0:21 Not one license for every customer: workload pricing and dual metering\n1:00 CloudFlex and IEV\n1:16 What partners are doing with CloudFlex\n2:16 New use cases with Flex\n2:27 How to get educated\n\n#Splunk #SplunkPartners #DataStrategy #Cisco"
 - id: XgJHJqlpmSw
   title: "Patching at Negative Two Days: VulnOps in the AI Era"
   date: 2026-11-06

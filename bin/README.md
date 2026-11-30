@@ -8,7 +8,7 @@ Small stdlib-only Ruby/bash helpers for running and updating the site.
 | `bin/new-post "Title" [opts]` | Scaffold a post/draft with standard front matter. |
 | `bin/videos-to-posts [opts]` | Generate one **draft** post per YouTube video from the transcripts in the second-brain repo. Idempotent. |
 | `bin/linkedin-to-posts Shares.csv [opts]` | Generate one **draft** post per post in a LinkedIn data export. Public posts only by default. Idempotent. |
-| `bin/videos-to-data [opts]` | Add new YouTube videos to `_data/videos.yml`, the list on `/videos/`, from the `videos-to-posts` transcripts or from `yt-dlp` output (`--info-dir`). Leaves existing entries alone. |
+| `bin/videos-to-data [opts]` | Add new YouTube videos to `_data/videos.yml`, the list on `/videos/`, from the channel's RSS feed (`--feed`), the `videos-to-posts` transcripts, or `yt-dlp` output (`--info-dir`). Leaves existing entries alone. |
 | `bin/publish-draft <file> \| --all` | Move a reviewed draft into `_posts/<year>/`, dated from its front matter. |
 
 Commit + push publishes — GitHub Pages builds automatically. `_drafts/` is git-ignored.
@@ -102,7 +102,22 @@ that opens the video on YouTube. Nothing plays on the site. To add videos, run
 `bin/videos-to-data --dry-run` and then `bin/videos-to-data`, or add an entry by hand (`id`, `title`, `date`,
 `description`; optional `duration`, and `post:` with a site path to link a written walkthrough).
 
-To pick up new uploads straight from the channel (Shorts are not on its Videos tab, so they never appear):
+**This now happens automatically.** The `Sync YouTube videos` GitHub Action
+(`.github/workflows/sync-videos.yml`) runs once a day: it reads the channel's public RSS feed, adds any new
+long-form video (Shorts are skipped), commits `_data/videos.yml`, and asks GitHub Pages to rebuild. Run it by hand
+from the repo's **Actions** tab (Sync YouTube videos > Run workflow), or locally:
+
+```bash
+bin/videos-to-data --feed --dry-run      # see what's new on the channel
+bin/videos-to-data --feed
+```
+
+The feed only lists the channel's 15 newest uploads (Shorts included), so a daily run keeps up with anything
+short of 15 uploads a day. It has no video lengths, so new entries show no duration badge; add `duration: "m:ss"`
+by hand, or get it with `yt-dlp --skip-download --print duration_string <watch URL>`.
+GitHub turns off scheduled workflows after 60 days without a commit to the repo; re-enable it on the Actions tab if that happens.
+
+For a full scan of the channel instead (for example to backfill older uploads):
 
 ```bash
 yt-dlp --flat-playlist -J https://www.youtube.com/@JasonConger/videos   # the ids on the channel
