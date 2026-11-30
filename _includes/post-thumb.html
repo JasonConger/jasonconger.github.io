@@ -13,8 +13,6 @@
 {%- assign src = src | strip -%}
 {%- if src != "" -%}
 <img class="post-thumb {{ include.class }}" src="{{ src | relative_url }}" alt="" loading="lazy" decoding="async">
-{%- elsif include.class contains "mini" -%}
-<span class="post-thumb post-thumb-none {{ include.class }}" aria-hidden="true"></span>
 {%- else -%}
 <span class="post-thumb post-thumb-tile {{ include.class }}" aria-hidden="true">
   <span class="tile-title">{{ p.title | strip_html | truncate: 60 }}</span>

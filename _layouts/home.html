@@ -9,6 +9,7 @@ layout: base
 
     {{ content }}
 
+    {% if paginator.page == 1 or paginator.page == nil %}
     {% assign featured = site.posts | where: "featured", true %}
     {% if featured.size > 0 and site.show_featured %}
     <section class="featured-strip">
@@ -27,13 +28,16 @@ layout: base
       </div>
     </section>
     {% endif %}
+    {% endif %}
 
     {% assign date_format = site.date_format | default: "%B %-d, %Y" %}
-    {% assign latest_count = site.home_latest | default: 9 %}
-    {% assign archive_offset = latest_count | plus: 1 %}
+    {% assign posts = paginator.posts | default: site.posts %}
+    {% assign first_page = true %}
+    {% if paginator.page and paginator.page > 1 %}{% assign first_page = false %}{% endif %}
 
+    {% if first_page %}
     {%- comment -%} Lead: the newest post gets the big slot {%- endcomment -%}
-    {% assign lead = site.posts.first %}
+    {% assign lead = posts.first %}
     {% if lead %}
     <a class="home-lead" href="{{ lead.url | relative_url }}">
       {% include post-thumb.html post=lead %}
@@ -61,11 +65,13 @@ layout: base
       <a class="topic-chip topic-chip-all" href="{{ '/categories/' | relative_url }}">All topics</a>
     </nav>
     {% endif %}
+    {% endif %}
 
-    {%- comment -%} Latest: compact rows {%- endcomment -%}
-    <h2 class="section-label">Latest</h2>
+    {%- comment -%} Compact rows (page 1 skips the lead) {%- endcomment -%}
+    <h2 class="section-label">{% if first_page %}Latest{% else %}Page {{ paginator.page }} of {{ paginator.total_pages }}{% endif %}</h2>
     <div class="home-list">
-      {% for post in site.posts offset: 1 limit: latest_count %}
+      {% assign row_offset = 0 %}{% if first_page %}{% assign row_offset = 1 %}{% endif %}
+      {% for post in posts offset: row_offset %}
       <a class="home-row" href="{{ post.url | relative_url }}">
         {% include post-thumb.html post=post %}
         <div class="home-row-body">
@@ -80,29 +86,11 @@ layout: base
       {% endfor %}
     </div>
 
-    {%- comment -%} Archive: everything older, one line per post, grouped by year {%- endcomment -%}
-    {% if site.posts.size > archive_offset %}
-    <h2 class="section-label" id="archive">Archive</h2>
-    <div class="year-index">
-      {% assign current_year = "" %}
-      {% for post in site.posts offset: archive_offset %}
-        {% assign year = post.date | date: "%Y" %}
-        {% if year != current_year %}
-          {% unless current_year == "" %}</div></section>{% endunless %}
-          <section class="year-group" aria-labelledby="y{{ year }}">
-            <h3 class="year-label" id="y{{ year }}">{{ year }}</h3>
-            <div class="year-posts">
-          {% assign current_year = year %}
-        {% endif %}
-        <a class="year-row" href="{{ post.url | relative_url }}">
-          <time class="d" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
-          <span class="t">{{ post.title }}</span>
-          {% if post.categories.size > 0 %}<span class="c">{{ post.categories.first }}</span>{% else %}<span class="c c-none"></span>{% endif %}
-          {% include post-thumb.html post=post class="mini" %}
-        </a>
-        {% if forloop.last %}</div></section>{% endif %}
-      {% endfor %}
-    </div>
+    {% if paginator.total_pages > 1 %}
+    <nav class="home-pager" aria-label="More posts">
+      {% if paginator.previous_page %}<a class="pager-link" href="{{ paginator.previous_page_path | relative_url }}">&larr; Newer posts</a>{% else %}<span></span>{% endif %}
+      {% if paginator.next_page %}<a class="pager-link" href="{{ paginator.next_page_path | relative_url }}">Older posts &rarr;</a>{% endif %}
+    </nav>
     {% endif %}
 
   </div></div>
