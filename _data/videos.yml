@@ -1,4 +1,8 @@
 # Videos listed on /videos/. Newest first. Each links to YouTube; `post:` adds a link to the written post.
+- id: hSqeLE00hJI
+  title: "3 Splunk Partner Data Strategy Themes in 4 Cities"
+  date: 2026-12-03
+  description: "This fall we ran Splunk data strategy workshops for partners in Tokyo, Singapore, Sydney, and Seoul, and the same three themes came up: where data should live, how to see what AI agents are doing (and what they cost), and why control is what lets you go fast. Here's what we learned, in the words of the people who led the workshops.\n\nEvery interview from the workshops is in this playlist: https://www.youtube.com/playlist?list=PLUC0eUvtrWI8\n\nFeaturing:\nTrav Kane, Leader of Partner Solutions Engineering APJC, Splunk\nLiam Panizzon, Splunk Partner Technical Manager, Cisco\nCJ Low, Field CTO, Splunk\nJeff Wiedemann, AI Partner Technical Leader, Splunk\nAdrian Pok, Head of Technology Sales & Strategy APJC, Splunk\nAmit Harjani, Head of Global Partner Solution Engineering, Splunk\n\n0:00 Not all data has the same value\n0:37 Theme 1: Where should the data live?\n1:35 Theme 2: Agents, observability, and cost\n2:34 Theme 3: Control lets you go fast\n3:42 What made two days worth it\n4:46 The 90-day plan\n5:11 What's first in yours?"
 - id: LZfc3eY4bq0
   title: "Splunk AI Tier: Generative AI for Air-Gapped Environments"
   date: 2026-11-30
@@ -600,16 +604,16 @@
   date: 2024-12-21
   duration: "1:04"
   description: "At Microsoft Ignite 2024, Splunk officially launched in Microsoft Azure. I had the opportunity to chat with Rory Ainsworth about this strategic partnership and how we're meeting customers where they are. Customers can leverage their investments and commitment in Azure to access the resiliency, security, and observability tools of Splunk."
-- id: iKfMxY-Quqw
-  title: "Splunk ISV Ecosystem"
-  date: 2024-12-21
-  duration: "1:39"
-  description: "The Splunk product can address so many wonderful use cases with data. And, we have a vast ecosystem of partner integrations to accomplish this. I recently chatted with Anush Jayaraman about the ISV ecosystem at Splunk and how we're innovating with partner integrations."
 - id: p9X7RhdxmAs
   title: "Splunk ISV Ecosystem"
   date: 2024-12-21
   duration: "1:24"
   description: "Interested in becoming an ISV Splunk Partner? Gain valuable insights from Splunk's Global Director of Strategic Alliances & ISV Ecosystem, Tim Anderson, shared at Cisco GSX about the subject."
+- id: iKfMxY-Quqw
+  title: "Splunk ISV Ecosystem"
+  date: 2024-12-21
+  duration: "1:39"
+  description: "The Splunk product can address so many wonderful use cases with data. And, we have a vast ecosystem of partner integrations to accomplish this. I recently chatted with Anush Jayaraman about the ISV ecosystem at Splunk and how we're innovating with partner integrations."
 - id: GOJis21KbTQ
   title: "Splunk Federated Analytics"
   date: 2024-12-21
