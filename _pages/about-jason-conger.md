@@ -32,6 +32,7 @@ I enjoy speaking on a multitude of technology topics. Here are some of my most r
    * Cisco and Splunk Digital Resilience with AI and for AI
    * Empowering Security Operations with Splunk and AWS: The Future of Agentic SOCs
    * Maximizing Cloud Transparency: Leveraging Splunk for End-to-End Visibility in Multi-Cloud and Hybrid Environments
+* Cisco Live US - Las Vegas, NV
 * Splunk .conf26 - Denver, CO
    * What's New in Visual Studio Code for Splunk: AI, Agents, and Pipelines
    * Become a Frontier Firm: AI, Digital Resilience, and Splunk on Microsoft Azure
