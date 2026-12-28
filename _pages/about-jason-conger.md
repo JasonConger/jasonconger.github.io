@@ -29,9 +29,23 @@ I enjoy speaking on a multitude of technology topics. Here are some of my most r
 
 ## 2026
 * Cisco Live EMEA - Amsterdam, NL
-   * Cisco and Splunk Digital Resilience with Al and for Al
+   * Cisco and Splunk Digital Resilience with AI and for AI
    * Empowering Security Operations with Splunk and AWS: The Future of Agentic SOCs
    * Maximizing Cloud Transparency: Leveraging Splunk for End-to-End Visibility in Multi-Cloud and Hybrid Environments
+* Splunk .conf26 - Denver, CO
+   * What's New in Visual Studio Code for Splunk: AI, Agents, and Pipelines
+   * Become a Frontier Firm: AI, Digital Resilience, and Splunk on Microsoft Azure
+   * Why Splunk on Azure: Building a Trusted Foundation for AI, Security, and Resilience
+* Splunk Partner Data Strategy Workshop - Tokyo, Japan
+   * Keynote: Why Data Strategy?
+* Splunk Partner Data Strategy Workshop - Singapore
+   * Keynote: Why Data Strategy?
+* Cisco Partner Summit - Vancouver, BC
+   * Innovation that Sells: Hack-a-Thons as a Partner Path to Pipeline
+* Splunk Partner Data Strategy Workshop - Sydney, Australia
+   * Keynote: Why Data Strategy?
+* Splunk Partner Data Strategy Workshop - Seoul, South Korea
+   * Keynote: Why Data Strategy?
 
 ## 2025
 * Microsoft Tech Connect - Seattle, WA
@@ -43,7 +57,7 @@ I enjoy speaking on a multitude of technology topics. Here are some of my most r
 * Cisco Live US - San Diego, CA
    * Building on, and extending the Splunk Platform
 * Splunk .conf25 - Boston, MA
-   * The Complete Guide to Splunking Microsoft Cloud Data Data (Now with Cisco Also)
+   * The Complete Guide to Splunking Microsoft Cloud Data (Now with Cisco Also)
 * Cisco Partner Summit - San Diego, CA
    * Beyond Uptime: Digital Resilience with Cisco and Splunk 
 
